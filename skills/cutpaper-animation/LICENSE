@@ -1,21 +1,56 @@
-MIT License
+剪紙動畫工具包　授權條款
 
-Copyright (c) 2026 YOYO700702ai
+版權所有 © 2026 YOYO700702ai
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+這份授權的對象是「剪紙動畫工具包」：這個倉庫裡的程式、說明和範例，下面叫「本作品」。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+可以做的事
+
+1. 免費使用、複製、修改本作品。
+2. 用它做出來的影片和圖片，可以自由使用，包括接案、放在自己的課堂上、發到網路上。
+3. 把本作品免費分享給別人。
+
+
+分享時要做到
+
+1. 保留這份授權檔，並標示出處：YOYO700702ai。
+2. 有改過的話，要註明是改過的版本。
+
+
+不可以做的事（除非先得到我的同意）
+
+1. 把本作品拿去賣，或放進收費的商品、收費的服務裡，不管有沒有改過。
+2. 把本作品拿去開收費的課程、工作坊，或當成收費的教材。
+3. 說本作品是你做的。
+
+
+裡面用到別人的東西
+
+下面這些是別人的作品，照它們自己的授權檔使用，不受上面的限制。分享時請一起留著：
+
+・engine/paper/　papercraft（MIT）
+・engine/three/　three.js（MIT）
+・font/　jf open 粉圓（SIL OFL 1.1）
+
+
+沒有保證
+
+本作品照現在的樣子提供，不保證沒有問題。使用本作品造成的損失，由使用的人自己負責。
+
+
+----------------------------------------------------------------
+English summary (the Chinese text above prevails)
+
+Copyright (c) 2026 YOYO700702ai. All rights not granted here are reserved.
+
+You may use, copy, modify and share this work free of charge, keeping this
+file and credit to YOYO700702ai, and stating any changes. Videos and images
+you make with it are yours to use freely, including for commercial work.
+
+Without permission you may not sell this work, include it in a paid product
+or service, or use it to teach paid courses or as paid teaching material,
+modified or not. Third-party parts (papercraft, three.js, jf open-huninn)
+stay under their own licenses in their own folders.
+
+Provided "as is", without warranty of any kind.
