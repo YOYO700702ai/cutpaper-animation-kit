@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>剪紙動畫怎麼做</title>
-<meta name="claude:search" content="剪紙風格動畫的教學網頁：先看短片，再照五個步驟做，每一步有可以複製貼給 Codex 的話，後台指令和程式可以點開看，還有一個可以拉動關節的胡桃鉗紙偶。粉彩色紙的畫面。也可以叫剪紙動畫教學、紙雕動畫教學、papercraft animation tutorial。">
-<meta name="description" content="你知道剪紙風格的影片是怎麼做出來的嗎？不用 AI 影片模型，把每一步的話貼給 Codex 就能做。">
-<meta property="og:type" content="website"><meta property="og:title" content="剪紙動畫怎麼做"><meta property="og:description" content="你知道剪紙風格的影片是怎麼做出來的嗎？不用 AI 影片模型，把每一步的話貼給 Codex 就能做。">
+<meta name="claude:search" content="剪紙風格動畫的教學網頁：教怎麼跟 Codex 下提示詞、怎麼看分鏡稿，說好了才開始做影片。有可以複製的話、一份五幕的分鏡稿對照做出來的影片。粉彩色紙的畫面。也可以叫剪紙動畫教學、紙雕動畫教學、papercraft animation tutorial。">
+<meta name="description" content="跟 Codex 說你想做什麼故事，先看它寫的分鏡稿，說好了再開始做影片。不用 AI 影片模型。">
+<meta property="og:type" content="website"><meta property="og:title" content="剪紙動畫怎麼做"><meta property="og:description" content="跟 Codex 說你想做什麼故事，先看它寫的分鏡稿，說好了再開始做影片。不用 AI 影片模型。">
 <meta property="og:url" content="https://yoyo700702ai.github.io/cutpaper-animation-kit/"><meta property="og:image" content="https://yoyo700702ai.github.io/cutpaper-animation-kit/media/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="media/nut_1.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;700&display=swap">
@@ -41,170 +41,99 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 footer{font-size:15px;color:var(--mut)}
 @media(max-width:820px){.hero,.two,.even,.doll,.pair{grid-template-columns:minmax(0,1fr)}.hero video{max-width:340px;margin:auto}.doll svg{max-width:300px;margin:auto}
 .stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid #eadccb}.stack tr:last-child{border:0}.stack td{display:block;border:0;padding:2px 0}.stack td[data-l]::before{content:attr(data-l) "：";color:var(--mut)}}
+
+.mini{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-radius:12px;padding:9px 10px 9px 18px;margin:9px 0;box-shadow:0 3px 8px #4a34261c}.mini p{margin:0;font-size:18px;line-height:1.5}.mini button{flex:none}
+.board{list-style:none;margin:26px 0 0;padding:0;max-width:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.board li{margin:0;background:var(--paper);border-radius:14px;padding:12px;box-shadow:0 5px 12px #4a342622}.board .im{display:grid;grid-template-columns:1fr 1fr;gap:6px}.board img{display:block;width:100%;height:auto;border-radius:7px}
+.board b{display:block;font-family:Huninn,"Noto Sans TC",sans-serif;font-weight:400;font-size:19px;margin-top:10px}.board p{font-size:16px;line-height:1.6;margin:4px 0}.board .f{color:var(--red)}
+.cap{max-width:none;font-size:16px;color:var(--mut)}.auto{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:14px}.auto video{aspect-ratio:54/40;object-fit:cover}.auto figcaption{color:var(--ink);font-size:16px}
+.tall video{max-width:330px;margin:auto}.sub{margin-top:34px}
+@media(max-width:820px){.board{grid-template-columns:minmax(0,1fr);gap:12px}.board li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 14px;align-items:center}.board b{margin-top:0;font-size:17px;white-space:nowrap}.board li{grid-template-columns:minmax(0,128px) minmax(0,1fr)!important}.auto{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 
 <header class="rose"><div class="in hero"><div>
 <h1>剪紙動畫怎麼做</h1>
-<p>每一步，把白色框裡的話貼給 Codex。畫圖、寫程式、跑指令都由它做，<b>你看結果，再說哪裡要改</b>。</p>
-<p>沒有用 AI 影片模型。</p>
-<nav aria-label="步驟"><a href="#ready">先準備</a><a href="#s1">1 畫紙片</a><a href="#s2">2 剪下來</a><a href="#s3">3 接關節</a><a href="#s4">4 排動作</a><a href="#s5">5 接成影片</a><a href="#edit">改一改</a><a href="#stuck">卡住了</a></nav>
+<p>跟 Codex 說你想做什麼故事，它先寫分鏡稿給你看。<b>你說好了，它才開始做影片</b>。</p>
+<p>畫圖、寫程式都由它做，沒有用 AI 影片模型。</p>
+<nav aria-label="步驟"><a href="#ready">先準備</a><a href="#s1">1 說故事</a><a href="#s2">2 看分鏡稿</a><a href="#s3">3 開始做</a><a href="#s4">4 改一改</a><a href="#stuck">卡住了</a></nav>
 </div><video controls playsinline preload="metadata" poster="media/poster.jpg" src="media/lesson.mp4"></video></div></header>
 
 <section id="ready"><div class="in"><h2>先準備</h2><div class="two even"><div>
-<p>自己要準備的只有兩樣：<b>Codex</b>（用 ChatGPT 帳號登入），和電腦裡的 <b>Chrome</b>。其他請 Codex 裝。</p>
-<div class="say"><small>1. 請它裝工具</small><p>我要做剪紙動畫。幫我看電腦裡有沒有 Python 和 FFmpeg，沒有就幫我裝。再裝好 numpy、opencv-python、pillow、playwright。</p></div>
-<div class="say"><small>2. 請它裝剪紙動畫工具包</small><p>幫我裝這個技能，之後做剪紙動畫都用它：https://github.com/YOYO700702ai/cutpaper-animation-kit</p></div>
-<p class="tip">這是整理好的「剪紙動畫工具包」，切紙片、接關節、算成影片的程式都在裡面。裝好沒反應，把 Codex 關掉重開。</p>
-<div class="say"><small>3. 先跑一次範例</small><p>用剪紙動畫技能開一個「剪紙動畫」資料夾，放進胡桃鉗範例，算成影片給我看。</p></div>
-<details><summary>後台在跑什麼</summary><div class="cmd"><small>Codex 會跑的指令</small><pre>winget install --id Python.Python.3.12 -e
-winget install --id Gyan.FFmpeg -e
-pip install numpy opencv-python pillow playwright
-npx skills add YOYO700702ai/cutpaper-animation-kit
-python start.py 剪紙動畫 --example</pre></div><p><code>npx</code> 那行要先有 Node.js。Codex 也可以直接把工具包抓下來放好，不一定會用到這行。</p></details>
-</div><div class="wrap"><table class="stack"><thead><tr><th>工具</th><th>用在哪裡</th></tr></thead><tbody>
-<tr><td>Codex</td><td>畫紙片、排動作、跑程式</td></tr>
-<tr><td>Python</td><td>切紙片，叫 Chrome 一格一格存圖</td></tr>
-<tr><td>three.js</td><td>讓紙片有厚度、有影子、會動。工具包裡有了，不用裝</td></tr>
-<tr><td>FFmpeg</td><td>把圖接成影片，合上聲音</td></tr>
-<tr><td>旁白和配樂</td><td>要另外準備，可以自己錄。這支短片的旁白是 Gemini 語音，配樂是 Lyria 做的</td></tr>
-</tbody></table></div></div></div></section>
-
-<section id="s1" class="blue"><div class="in"><h2><b>1</b>畫紙片</h2><div class="two">
-<div class="pics"><video data-loop muted loop playsinline preload="auto" src="media/step1.mp4"></video>
-<figure><img class="pic" src="media/sheet.webp" alt="胡桃鉗的頭、身體、兩隻手、三種嘴巴和閉上的眼睛，分開畫在透明背景上" loading="lazy"><figcaption>Codex 畫出來的《胡桃鉗》紙片</figcaption></figure></div>
-<div><p>會動的地方都要分開畫。畫成一整個人，手就抬不起來。</p>
-<div class="say"><small>跟 Codex 說</small><p>幫我畫胡桃鉗的紙片，頭、身體、手分開畫，背景要透明，存成 圖/nut.png。照下面的規格：</p>
-<ul><li><b>一張圖放齊</b>：頭、身體、左手、右手、三種嘴巴（閉著、半開、張大）、閉上的眼睛</li>
-<li><b>頭</b>：不要畫嘴巴，下面帶一小段脖子</li>
-<li><b>身體</b>：不要畫頭和手，兩條腿分開</li>
-<li><b>每片隔開</b>：至少空 50 個點，不要黏在一起，也不要碰到圖的邊</li>
-<li><b>不要畫影子</b>：影子後面由程式做</li>
-<li><b>大小一致</b>：同一張圖都用同樣的比例</li></ul></div>
-<p>把「胡桃鉗」換成你要的角色。房子、樹、山也一樣，一個東西一片，正面對著看。</p>
-<div class="look"><p><b>你要看：</b>片數對不對、有沒有兩片黏在一起、背景是不是真的透明。不對就請它重畫那一張。</p></div>
-<details><summary>後台在跑什麼</summary><p>在 Codex 視窗裡打字就會畫。要一次畫很多張，可以把規格存成檔案，用指令叫它畫：</p><div class="cmd"><small>指令</small><pre>codex exec -m gpt-6.1-sol -s workspace-write --skip-git-repo-check "讀 規格.txt，照裡面寫的畫，存成 圖/nut.png"</pre></div>
-<ul><li><code>-m</code> 是用哪個模型</li><li><code>-s workspace-write</code> 是准它在這個資料夾存檔</li></ul></details>
+<p>要有 <b>Codex</b>（用 ChatGPT 帳號登入），電腦裡要有 <b>Chrome</b>。白色框裡的話，複製貼給 Codex 就好。</p>
+<div class="say"><small>只要裝一次</small><p>幫我裝這個技能，之後做剪紙動畫都用它：https://github.com/YOYO700702ai/cutpaper-animation-kit 。再檢查電腦缺什麼，缺的都幫我裝好。</p></div>
+<p class="tip">這是整理好的「剪紙動畫工具包」。裝好沒反應，把 Codex 關掉重開。</p>
+</div><div>
+<div class="say"><small>試試看有沒有裝好</small><p>用剪紙動畫技能開一個「剪紙動畫」資料夾，放進胡桃鉗範例，算成影片給我看。</p></div>
+<p class="tip">看得到胡桃鉗的影片，就是裝好了。</p>
 </div></div></div></section>
 
-<section id="s2" class="sand"><div class="in"><h2><b>2</b>剪下來</h2><div class="two">
-<div class="pics"><video data-loop muted loop playsinline preload="auto" src="media/step2.mp4"></video>
-<figure><img class="pic" src="media/cut.jpg" alt="切好的九片紙片，每片都有紅框和編號" loading="lazy"><figcaption>程式跑完給的編號對照圖</figcaption></figure></div>
-<div><p>把一整張圖切成一片一個檔案，後面才能分開動。</p>
-<div class="say"><small>跟 Codex 說</small><p>把 圖/nut.png 切成一片一片，給我看有紅框和編號的對照圖。</p></div>
-<div class="look"><p><b>你要看：</b>一個紅框只能有一片。兩片在同一個框裡，就是畫的時候黏住了，回第 1 步請它隔開重畫。</p></div>
-<div class="say"><small>切錯了就說</small><p>眼睛太小被丟掉了，小片也要留下來</p></div>
-<details><summary>後台在跑什麼</summary><div class="cmd"><small>指令</small><pre>python cut.py nut</pre></div>
-<p>程式做四件事：<b>找紙片</b>（連在一起的顏色算同一片）、<b>編號</b>（一排一排，由左到右）、<b>記外框</b>（後面做紙的厚度要用）、<b>存檔</b>。</p>
-<div class="cmd"><small>背景不是透明的，先去背再切</small><pre>python cut.py nut --key</pre></div></details>
-</div></div></div></section>
+<section id="s1" class="blue"><div class="in"><h2><b>1</b>說你想做什麼故事</h2><div class="two even">
+<div><p>說三件事就夠了：</p>
+<ul><li><b>什麼故事</b>：故事的名字，或自己編的一兩句話</li><li><b>直式還是橫式</b>：手機看用直式，投影用橫式</li><li><b>幾秒</b>：第一次先做 15～20 秒</li></ul>
+<p>最後加上這一句：<b>「先寫分鏡稿給我看，我說好你再開始做。」</b></p>
+<p>要分幾幕、誰做什麼動作，不用自己想，Codex 會排。</p>
+<h3>想自己錄旁白，多加一句</h3>
+<div class="mini"><p>我要自己錄旁白，每一幕要講的話也寫在分鏡稿裡。</p></div></div>
+<div><div class="say"><small>做一個大家都知道的故事</small><p>用剪紙動畫技能，做《三隻小豬》，橫式，20 秒。先寫分鏡稿給我看，我說好你再開始做。</p></div>
+<div class="say"><small>做自己編的故事</small><p>用剪紙動畫技能，做一隻怕黑的小狐狸，晚上出門找媽媽，最後找到了。直式，15 秒。先寫分鏡稿給我看，我說好你再開始做。</p></div>
+<div class="say"><small>做上課要用的</small><p>用剪紙動畫技能，做小水滴的旅行：從海裡飛到天上，變成雲，再變成雨掉下來。給國小三年級看，橫式，20 秒。先寫分鏡稿給我看，我說好你再開始做。</p></div></div>
+</div></div></section>
 
-<section id="s3" class="green"><div class="in"><h2><b>3</b>接關節</h2><div class="two">
-<div class="pics"><video data-loop muted loop playsinline preload="auto" src="media/step3.mp4"></video></div>
-<div><p>接關節，就是把兩片紙上的兩個點疊在一起，再繞著那個點轉。</p>
-<div class="say"><small>跟 Codex 說</small><p>把胡桃鉗接起來，頭接在脖子，手接在肩膀。先擺五個姿勢給我看：站好、舉手、歪頭、走路、閉眼。</p></div>
-<div class="look"><p><b>你要看：</b>手抬高時，肩膀有沒有脫開；頭歪一邊時，脖子有沒有露出縫。</p></div>
-<div class="say"><small>位置不對就說</small><p>左肩再往裡面一點</p></div>
-<details><summary>後台在跑什麼</summary><p>每片紙的左上角是 0, 0，右下角是 1, 1。關節的位置就用這個記。程式先畫格線，方便看出在哪裡：</p>
-<img class="pic" src="media/grid.jpg" alt="胡桃鉗的頭和身體，上面畫了格線" loading="lazy">
-<div class="cmd"><small>畫格線，再擺姿勢檢查</small><pre>python grid.py nut_1 nut_2
-python render.py still 0 1 2 3 4 --scene 試關節</pre></div>
-<div class="cmd"><small>關節.json（節錄）</small><pre>{
-  "neck":  [0.45, 0.94],
-  "neckB": [0.50, 0.06],
-  "shL":   [0.75, 0.10],
-  "shLb":  [0.21, 0.15]
-}</pre></div>
-<ul><li><code>neck</code> 是頭片上的脖子，疊到身體的 <code>neckB</code></li><li><code>shL</code> 是左手片上的肩膀，疊到身體的 <code>shLb</code></li></ul></details>
-</div></div>
-<div class="doll"><svg id="nut" viewBox="60 40 1780 2230" role="img" aria-label="可以拉動關節的胡桃鉗紙偶"></svg><div>
-<h3>拉拉看，關節就是這樣動的</h3><p>紅色圓點是釘住的地方。</p>
-<label for="j-head">頭<input type="range" id="j-head" min="-20" max="20" value="4"></label>
-<label for="j-left">左邊的手<input type="range" id="j-left" min="-10" max="150" value="24"></label>
-<label for="j-right">右邊的手<input type="range" id="j-right" min="-10" max="150" value="118"></label>
-<label for="j-mouth">嘴巴<input type="range" id="j-mouth" min="0" max="2" step="1" value="2"></label>
-<button id="wave" type="button">揮揮手</button></div></div>
+<section id="s2" class="sand"><div class="in"><h2><b>2</b>看分鏡稿</h2>
+<p>分鏡稿就是先用文字把影片排一遍：第幾秒、發生什麼事、臉上什麼表情。Codex 會一幕一幕排好，<b>你只要看，說哪裡要改</b>。</p>
+<ol class="board"><li><div class="im"><img src="media/board_1a.webp" alt="第 1 幕開始的畫面" width="300" height="533" loading="lazy"><img src="media/board_1b.webp" alt="第 1 幕結束的畫面" width="300" height="533" loading="lazy"></div><div><b>第 1 幕　0～2 秒</b><p>遠遠的</p><p>空地 → 城堡和糖果樹站起來</p></div></li><li><div class="im"><img src="media/board_2a.webp" alt="第 2 幕開始的畫面" width="300" height="533" loading="lazy"><img src="media/board_2b.webp" alt="第 2 幕結束的畫面" width="300" height="533" loading="lazy"></div><div><b>第 2 幕　2～3.8 秒</b><p>看得到全身</p><p>胡桃鉗從左邊走進來，停在城堡前面</p><p class="f">臉：開心</p></div></li><li><div class="im"><img src="media/board_3a.webp" alt="第 3 幕開始的畫面" width="300" height="533" loading="lazy"><img src="media/board_3b.webp" alt="第 3 幕結束的畫面" width="300" height="533" loading="lazy"></div><div><b>第 3 幕　3.8～6 秒</b><p>拍近</p><p>看到大家愣一下 → 跳起來 → 揮揮手</p><p class="f">臉：驚喜 → 大笑</p></div></li><li><div class="im"><img src="media/board_4a.webp" alt="第 4 幕開始的畫面" width="300" height="533" loading="lazy"><img src="media/board_4b.webp" alt="第 4 幕結束的畫面" width="300" height="533" loading="lazy"></div><div><b>第 4 幕　6～7.6 秒</b><p>看得到全身</p><p>忽然天黑 → 他舉起手，往後縮</p><p class="f">臉：開心 → 嚇到</p></div></li><li><div class="im"><img src="media/board_5a.webp" alt="第 5 幕開始的畫面" width="300" height="533" loading="lazy"><img src="media/board_5b.webp" alt="第 5 幕結束的畫面" width="300" height="533" loading="lazy"></div><div><b>第 5 幕　7.6～10 秒</b><p>拍近，往上看</p><p>抬頭 → 月亮升起來 → 笑了</p><p class="f">臉：擔心 → 大笑</p></div></li></ol>
+<p class="cap">Codex 給你的是文字表格。上面的圖是照這份分鏡稿做出來的影片，放在一起給你對照。</p>
+<div class="two even sub"><div><h3 style="margin-top:0">看這四個地方</h3>
+<ul><li><b>故事看得懂嗎</b>：先發生什麼，再發生什麼，有沒有少一段</li>
+<li><b>有沒有拍近</b>：一直遠遠的，就看不到表情</li>
+<li><b>臉有沒有變</b>：嚇到、難過的時候，不能還在笑</li>
+<li><b>每一幕有沒有不一樣</b>：兩幕做的事差不多，就拿掉一幕</li></ul>
+<div class="look"><p><b>現在改，只是改字。</b>影片做好才改故事，紙片要重畫，會等很久。</p></div></div>
+<div><h3 style="margin-top:0">想改就直接說</h3>
+<div class="mini"><p>第 3 幕拍近一點，我要看到他嚇一跳的臉</p></div><div class="mini"><p>第 2 幕和第 3 幕太像了，換一個拍法</p></div><div class="mini"><p>太趕了，第 4 幕拿掉</p></div><div class="mini"><p>最後加一幕，大家抱在一起笑</p></div>
+<p>改到你覺得可以，再到下一步。</p></div></div>
 </div></section>
 
-<section id="s4" class="pink"><div class="in"><h2><b>4</b>排動作</h2><div class="two">
-<div class="pics"><video data-loop muted loop playsinline preload="auto" src="media/step4.mp4"></video><video data-loop muted loop playsinline preload="auto" src="media/popup.mp4"></video></div>
-<div><p>先把場景搭好，再說誰做什麼動作。</p>
-<div class="say"><small>先搭場景</small><p>用切好的紙片搭糖果王國，遠的放後面，近的放前面。房子和樹一開始躺平，再從地上站起來。</p></div>
-<div class="say"><small>再排動作</small><p>胡桃鉗走進來，揮揮手</p></div>
-<div class="say"><small>看完慢慢調，一次改一個地方</small><p>走慢一點，停下來再揮手</p></div>
-<div class="look"><p><b>你要看：</b>腳有沒有踩在地上、臉有沒有被擋住、手有沒有超出畫面。請它先抽幾格給你看，不用每次都算整支。</p></div>
-<h3>為什麼看起來像真的紙</h3>
-<ul><li><b>有厚度</b>：照紙片的外框做出側邊，不是一張平的圖</li><li><b>有影子</b>：燈光從上面照，影子落在後面那張紙上</li><li><b>一頓一頓</b>：影片每秒 24 格，紙偶每秒只換 12 個姿勢，像用手擺的</li></ul>
-<details><summary>後台在跑什麼</summary><p>Codex 會把動作寫成「分鏡」，記下第幾秒、誰在哪裡、手抬多高：</p><div class="cmd"><small>分鏡裡的一鏡</small><pre>[5, t =&gt; {                               // 這一鏡到第 5 秒
-  w.mood('candy');                       // 糖果王國的光
-  const go = span(t, 2, 4);              // 第 2～4 秒走路
-  w.act('nut', {
-    x: lerp(-7, 0, go),                  // 從左邊走到中間
-    walk: go &lt; 1 ? t * 2.3 : null,       // 腳跟著動
-    aR: go &lt; 1 ? 6 : 104 + Math.sin(t * 12) * 18,   // 舉手，揮
-  });
-}, w.cam({ pos: [0, 3, 25], at: [0, 2, 0] })]   // 鏡頭在哪、看哪裡</pre></div></details>
-</div></div></div></section>
+<section id="s3" class="green"><div class="in"><h2><b>3</b>說好了，開始做</h2><div class="two even"><div>
+<div class="say"><small>分鏡稿沒問題了，就說</small><p>分鏡稿可以了，開始做。</p></div>
+<p>接下來都是 Codex 自己做，做到一個段落會把圖給你看。</p>
+<div class="auto"><figure><video data-loop muted loop playsinline preload="metadata" src="media/step1.mp4"></video><figcaption>畫紙片</figcaption></figure><figure><video data-loop muted loop playsinline preload="metadata" src="media/step2.mp4"></video><figcaption>剪下來</figcaption></figure><figure><video data-loop muted loop playsinline preload="metadata" src="media/step3.mp4"></video><figcaption>接關節</figcaption></figure><figure><video data-loop muted loop playsinline preload="metadata" src="media/step4.mp4"></video><figcaption>排動作</figcaption></figure><figure><video data-loop muted loop playsinline preload="metadata" src="media/step5.mp4"></video><figcaption>接成影片</figcaption></figure></div>
+<h3 class="sub">有旁白和音樂的話</h3>
+<div class="mini"><p>旁白和音樂放進「聲音」資料夾了。照旁白的時間排動作，有人講話的時候音樂小聲一點。</p></div>
+</div><figure class="tall"><video controls playsinline preload="metadata" poster="media/demo.jpg" src="media/demo.mp4"></video><figcaption style="text-align:center">照上面那份分鏡稿做出來的影片，10 秒</figcaption></figure></div></div></section>
 
-<section id="s5" class="vio"><div class="in"><h2><b>5</b>接成影片</h2><div class="two">
-<div class="pics"><video data-loop muted loop playsinline preload="auto" src="media/step5.mp4"></video></div>
-<div><p>程式把時間停在每一格，存一張圖，再往前走一格。這支短片 48 秒，一共 1,155 張。</p>
-<div class="say"><small>先給它旁白</small><p>旁白在「聲音」資料夾，稿子貼在下面。先找出每一句在第幾秒，再照秒數調整動作。</p></div>
-<div class="say"><small>再請它輸出</small><p>把整支算成影片，配上旁白和音樂，有人講話的時候音樂小聲一點。</p></div>
-<div class="say"><small>想更像真的紙</small><p>紙片站起來、剪刀剪下去的時候，各加一個短短的紙聲</p></div>
-<div class="look"><p><b>你要看：</b>有沒有畫面停住、旁白聽不聽得清楚、字有沒有被擋住。</p></div>
-<details><summary>後台在跑什麼</summary><div class="cmd"><small>四個指令，照順序</small><pre>python voice.py         # 旁白每一句在第幾秒
-python render.py film   # 一格一格算成影片
-python titles.py        # 疊字卡和字幕
-python mix.py           # 合上旁白、配樂、紙聲</pre></div>
-<p><code>render.py</code> 做三件事：<b>開場景</b>（用 Playwright 打開 Chrome）、<b>一格一格存</b>（時間每次往前 1/24 秒，畫好才存，所以不會掉格）、<b>接起來</b>（把圖依序交給 FFmpeg）。</p></details>
-</div></div></div></section>
-
-<section id="edit"><div class="in"><h2>改一改</h2><div class="two">
+<section id="s4" class="pink"><div class="in"><h2><b>4</b>看影片，再改</h2><div class="two">
 <div class="pics"><video data-loop muted loop playsinline preload="auto" src="media/night.mp4"></video></div>
-<div><p>紙片和動作都還在，改一個地方，只要重算那一段。</p>
-<div class="say"><small>跟 Codex 說</small><p>改成晚上，天空變深藍，加上月亮和星星。只重算這一段給我看。</p></div>
-<ul><li><b>換動作、鏡頭、光線</b>：從第 4 步改</li><li><b>換衣服、換角色</b>：回第 1 步畫新的紙片</li></ul>
-</div></div></div></section>
+<div><p>紙片和動作都還在，不用整支重做。<b>一次改一個地方</b>，說清楚第幾幕或第幾秒。</p>
+<div class="mini"><p>第 2 幕走慢一點，停下來再揮手</p></div><div class="mini"><p>第 4 幕他再害怕一點，往後縮，眉毛垂下來</p></div><div class="mini"><p>最後一幕改成晚上，加上月亮和星星</p></div><div class="mini"><p>第 8 秒左手的肩膀脫開了，接好</p></div>
+<p>要換角色、換衣服，就要重畫紙片，會久一點。</p></div></div></div></section>
 
 <section id="stuck" class="rose"><div class="in"><h2>卡住了</h2>
-<div class="wrap"><table class="stack"><thead><tr><th>看到什麼</th><th>為什麼</th><th>怎麼改</th></tr></thead><tbody>
-<tr><td>兩片切不開</td><td data-l="原因">畫的時候黏在一起</td><td data-l="改法">回第 1 步，請 Codex 每片隔開重畫</td></tr>
-<tr><td>嘴巴疊了兩個</td><td data-l="原因">頭上已經畫了嘴</td><td data-l="改法">重畫沒有嘴巴的頭，嘴巴另外放</td></tr>
-<tr><td>腿抬起來，衣服下面缺一塊</td><td data-l="原因">腿剛好切在衣服邊</td><td data-l="改法">腿的上面多留一段，藏在衣服後面</td></tr>
-<tr><td>紙片邊緣黑黑的</td><td data-l="原因">透明的邊帶到底下的顏色</td><td data-l="改法">請 Codex 把紙片邊緣的顏色往外推一點</td></tr>
-<tr><td>動作對不上旁白</td><td data-l="原因">先排動作才錄音</td><td data-l="改法">先錄好旁白，再照秒數排動作</td></tr>
+<div class="wrap"><table class="stack"><thead><tr><th>看到什麼</th><th>跟 Codex 說</th></tr></thead><tbody>
+<tr><td>還沒給你看分鏡稿就開始做</td><td>先停下來，分鏡稿給我看，我說好再做</td></tr>
+<tr><td>看不懂在演什麼</td><td>先不要改影片。把分鏡稿重寫一次，一幕只做一件事，給我看</td></tr>
+<tr><td>從頭到尾同一張臉</td><td>他的表情沒有變。照分鏡稿，讓他在第 3 幕從開心變成嚇到，拍近一點</td></tr>
+<tr><td>每一幕都一樣遠</td><td>每一幕拍的遠近要不一樣，重要的地方拍近</td></tr>
+<tr><td>手、頭接歪了</td><td>他的手抬起來，肩膀就脫開了，把關節接好再給我看</td></tr>
+<tr><td>動作對不上旁白</td><td>先聽旁白，再照每一句的時間排動作</td></tr>
 </tbody></table></div></div></section>
-
-<section><div class="in"><h2>剪紙有兩種做法</h2><div class="pair">
-<div><h3>立體的紙</h3><p>用 three.js。紙片有厚度，會站起來，鏡頭可以推近、轉彎。短片裡的房子、城堡和胡桃鉗都是這種。</p></div>
-<div><h3>平面的紙</h3><p>用 Python 把紙片一層一層貼在畫面上，再加影子。做起來比較簡單，適合標題、對話框、字幕。短片裡的大字就是這種。</p></div>
-</div></div></section>
 
 <footer class="sand"><div class="in"><p>畫面出自童話短片《<a href="https://youtu.be/YO2sJBJJGEk">胡桃鉗</a>》和《<a href="https://youtu.be/sxX3Dzm7y_g">吹笛人</a>》。工具包裡紙的質感，用了網路上分享的開源工具 papercraft。</p></div></footer>
 
 <script>
 {
-const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
+const all = s => [...document.querySelectorAll(s)];
 // 複製鈕
-all('.say,.cmd').forEach(box => {
-  const text = [...box.querySelectorAll('p,li,pre')].map(e => (e.tagName == 'LI' ? '- ' : '') + e.textContent).join('\n'), b = document.createElement('button'); b.type = 'button'; b.textContent = '複製';
+all('.say,.mini').forEach(box => {
+  const text = box.querySelector('p').textContent, b = document.createElement('button'); b.type = 'button'; b.textContent = '複製';
   b.onclick = async () => { let ok = true;
     try { await navigator.clipboard.writeText(text); } catch { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); }
     b.textContent = ok ? '複製好了' : '請手動選取'; setTimeout(() => b.textContent = '複製', 1600); };
-  box.querySelector('small').append(b); });
+  (box.querySelector('small') ?? box).append(b); });
 // 示範片段：看得到才播；使用者關掉動態效果時改成自己按
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, clips = all('video[data-loop]');
 if (calm) clips.forEach(v => v.controls = true);
 else { const seen = new IntersectionObserver(L => L.forEach(e => e.isIntersecting ? e.target.play().catch(() => e.target.controls = true) : e.target.pause()), { threshold: .2 }); clips.forEach(v => seen.observe(v)); }
-// 紙偶：每片的大小（點）和關節位置，跟 關節.json 同一組數字
-const B = [591, 1130, 702, 1098], on = (u, v) => [B[0] + u * B[2], B[1] + v * B[3]], neck = on(.5, .06), sL = on(.21, .15), sR = on(.79, .15);
-const img = (n, w, h, [x, y], u, v, k = 1) => `<image href="media/nut_${n}.webp" x="${x - u * w * k}" y="${y - v * h * k}" width="${w * k}" height="${h * k}"/>`, pin = ([x, y]) => `<circle cx="${x}" cy="${y}" r="40" fill="#b9472f" stroke="#fffaf1" stroke-width="16"/>`;
-const hx = neck[0] - .45 * 848, hy = neck[1] - .94 * 1180, mouth = [hx + .63 * 848, hy + .717 * 1180];
-$('#nut').innerHTML = `<g id="gl">${img(3, 358, 728, sL, .75, .1)}</g><g id="gr">${img(4, 354, 728, sR, .25, .1)}</g>${img(2, 702, 1098, [B[0], B[1]], 0, 0)}<g id="gh">${img(1, 848, 1180, neck, .45, .94)}${[[5, 658, 292], [6, 658, 342], [7, 654, 416]].map(([n, w, h]) => `<g class="mo">${img(n, w, h, mouth, .5, .3, .36)}</g>`).join('')}</g>${[neck, sL, sR].map(pin).join('')}`;
-const H = $('#j-head'), Lh = $('#j-left'), Rh = $('#j-right'), M = $('#j-mouth'), turn = (id, d, p) => $(id).setAttribute('transform', `rotate(${d} ${p})`);
-const pose = () => { turn('#gh', H.value, neck); turn('#gl', Lh.value, sL); turn('#gr', -Rh.value, sR); all('.mo').forEach((g, i) => g.style.display = i == M.value ? '' : 'none'); };
-[H, Lh, Rh, M].forEach(i => i.oninput = pose); pose();
-let timer = 0; $('#wave').onclick = () => { clearInterval(timer); let i = 0; timer = setInterval(() => { const t = i++ / 12; Rh.value = 122 + Math.sin(t * 12) * 22; H.value = Math.sin(t * 6) * 6; M.value = [2, 1, 2, 0][Math.floor(t * 6) % 4]; pose(); if (i > 26) clearInterval(timer); }, 1000 / 12); };
 }
 </script></body></html>
