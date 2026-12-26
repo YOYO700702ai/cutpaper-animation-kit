@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>剪紙動畫</title>
+<style>body{margin:0;background:#222}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/_kit/engine/three/three.module.min.js","kit":"/_kit/engine/kit.js"}}</script>
+<script type="module">
+const name = new URLSearchParams(location.search).get('scene') || '場景';
+const scene = await import(`/程式/${name}.js`);
+await scene.default('/');
+</script>
