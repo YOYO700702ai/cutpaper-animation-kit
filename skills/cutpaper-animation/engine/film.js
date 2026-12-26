@@ -1,5 +1,5 @@
 // 分鏡：場景.js 只要寫「場景裡有什麼」和「第幾秒誰做什麼」，剩下的由這裡處理
-import { THREE, Stage, V, D2R, clamp, lerp, ease, step12, rnd } from './stage.js';
+import { THREE, Stage, V, D2R, clamp, lerp, ease, out, step12, rnd } from './stage.js';
 import { Puppet, blinkAt } from './puppet.js';
 
 // 光線：主燈色、亮度、補光色、亮度、天光色、亮度、天空色、遠方霧色、主燈方向
@@ -21,25 +21,29 @@ class World {
 
   // ---------- 搭景（寫在 build 裡） ----------
   // 地面。給顏色（'#f7c9cf'）或圖檔（'圖/candy.jpg'）；repeat＝圖要重複幾次，[1, 1] 就是整張鋪一次
-  async ground(what, { repeat = [12, 10], w = 240, d = 200 } = {}) {
+  // t0＝第幾秒從後面滑進來，蓋在原本的地面上（中途換到別的地方時用）
+  async ground(what, { repeat = [12, 10], w = 240, d = 200, t0 } = {}) {
     let mat;
     if (what.startsWith('#')) mat = this.st.flat(what);
     else { const t = await this.st.image(what, true); t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.repeat.set(...repeat); mat = this.st.flat('#ffffff', { map: t }); }
-    const g = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; this.st.scene.add(g); return g;
+    const g = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; this.st.scene.add(g);
+    if (t0 != null) { g.position.y = .02 * (this.floors = (this.floors ?? 0) + 1); this.st.anims.push(t => { g.visible = t >= t0; g.position.z = lerp(-175, 0, ease((t - t0) / .6)); }); }
+    return g;
   }
   // 牆（桌面俯拍、素色背景用）。z＝在多後面
   wall(color, { z = 0, w = 60, h = 60 } = {}) {
     const g = new THREE.Mesh(new THREE.PlaneGeometry(w, h), this.st.flat(color)); g.position.set(0, 0, z); g.receiveShadow = true; this.st.scene.add(g); return g;
   }
   // 站在地上的布景。h＝多高、t0＝第幾秒站起來（不寫就是一開始就站好）、far＝遠山遠樹（不投影子）
-  place(name, { x = 0, z = 0, y = 0, h = 5, yaw = 0, t0 = -9, th = .3, far = false } = {}) {
+  // hide＝站起來之前先藏著、t1＝第幾秒倒下收起來
+  place(name, { x = 0, z = 0, y = 0, h = 5, yaw = 0, t0 = -9, t1, th = .3, far = false, hide = false } = {}) {
     const c = this.st.card(name, { h, th: far ? .5 : th }); if (far) noShadow(c);
-    return this.st.stand(c, x, z, { yaw, t0, y: far ? y - .6 : y });
+    return this.st.stand(c, x, z, { yaw, t0, t1, hide, y: far ? y - .6 : y });
   }
-  // 飄在天上的東西（雲）。drift＝左右飄多遠
-  float(name, { x = 0, y = 20, z = -60, h = 6, drift = 2.5, speed = .06 } = {}) {
+  // 飄在天上的東西（雲）。drift＝左右飄多遠、t0＝第幾秒從上面降下來、t1＝第幾秒往上收走
+  float(name, { x = 0, y = 20, z = -60, h = 6, drift = 2.5, speed = .06, t0 = -9, t1 = Infinity } = {}) {
     const g = new THREE.Group(), i = this.st.anims.length; g.add(noShadow(this.st.card(name, { h, th: .4 }))); g.position.set(x, y, z); this.st.scene.add(g);
-    this.st.anims.push(t => { g.position.x = x + Math.sin(t * speed + i) * drift; }); return g;
+    this.st.anims.push(t => { const up = 1 - out((t - t0) / .9) + ease((t - t1) / .6); g.visible = t >= t0 && up < 1; g.position.set(x + Math.sin(t * speed + i) * drift, y + 26 * up, z); }); return g;
   }
   // 紙偶。name＝關節.json 裡的名字、height＝多高
   puppet(name, height = 4) {
@@ -53,13 +57,14 @@ class World {
 
   // ---------- 演戲（寫在 shots 裡） ----------
   // 角色做動作。沒寫到的會自動有一點點呼吸、晃動和眨眼。所有可以寫的項目見 puppet.js 的 pose
-  // s＝放大幾倍；frontL、frontR＝true 時那隻手跑到身體前面（揮手、拿東西用）
-  act(name, { s = 1, frontL, frontR, ...o } = {}) {
+  // face＝表情（puppet.js 的 FACES）；holdL、holdR＝手上拿的東西，例 { name: 'sweet_1', h: 1.9 }，見 puppet.js 的 hold；s＝放大幾倍；frontL、frontR＝true 時那隻手跑到身體前面（揮手、拿東西用），2＝跑到臉前面（摀嘴、遮眼睛）
+  act(name, { s = 1, frontL, frontR, holdL, holdR, ...o } = {}) {
     const p = this.actors[name]; if (!p) throw Error(`還沒有做紙偶「${name}」，先在 build 裡寫 w.puppet('${name}')`);
     const k = name.length * 3 + name.charCodeAt(0) % 9, idle = i => Math.sin(step12(this.t) * 1.7 + i) * .5;
     p.root.visible = true;
     p.pose({ blink: blinkAt(this.t, k), head: idle(k) * (o.talk ? 7 : 3), breathe: idle(k + 1) * 2, aL: -5 + idle(k) * 3, aR: 5 + idle(k + 2) * 3, ...o });
-    p.root.scale.setScalar(s); if (frontL) p.aL.position.z = .16; if (frontR) p.aR.position.z = .16;
+    p.root.scale.setScalar(s); const front = v => v > 1 ? .36 : .16; if (frontL) p.aL.position.z = front(+frontL); if (frontR) p.aR.position.z = front(+frontR);
+    if (holdL) p.hold('L', holdL); if (holdR) p.hold('R', holdR);
     return p;
   }
   // 把道具放出來。r＝歪幾度、f＝-1 左右翻面、s＝放大幾倍
@@ -114,25 +119,34 @@ class World {
   // 每一格開始前全部收起來，這一鏡有寫到的才會出現
   reset(t) {
     this.t = t; this.mood('day'); for (const g of this.props) g.visible = false;
-    for (const p of Object.values(this.actors)) { p.root.visible = false; [p.aL.position.z, p.aR.position.z] = p.armZ; }
+    for (const p of Object.values(this.actors)) { p.root.visible = false; [p.aL.position.z, p.aR.position.z] = p.armZ; for (const g of Object.values(p.held)) g.visible = false; }
   }
 }
 const noShadow = g => { g.traverse(k => { if (k.isMesh) k.castShadow = k.receiveShadow = false; }); return g; };
 
 // size：[寬, 高]，直式 [1080, 1920]、橫式 [1920, 1080]
 // build：搭景。shots：分鏡，一鏡寫成 [這一鏡到第幾秒, t => { 這一刻誰在做什麼 }, 鏡頭]
-export function makeFilm({ size = [1920, 1080], build, shots, stage = {} }) {
+// labels：試拍用，每一秒的名字
+export function makeFilm({ size = [1920, 1080], build, shots, labels, stage = {} }) {
   return async base => {
     const json = async (f, need) => { const r = await fetch(base + f); if (r.ok) return r.json(); if (need) throw Error('找不到 ' + f); return null; };
     const st = new Stage(base, { w: size[0], h: size[1], ...stage }); await st.load();
     const w = new World(st, await json('程式/關節.json') ?? {}, await json('聲音/嘴型.json'));
     await st.need(...Object.keys(st.meta)); await build(w);
     const list = typeof shots === 'function' ? shots(w) : shots;
-    window.film = { size, seconds: list.at(-1)[0], shots: list.map((s, i) => [i ? list[i - 1][0] : 0, s[0]]) };
-    window.grab = (t, q) => {
-      const i = Math.max(0, list.findIndex(s => t < s[0]) < 0 ? list.length - 1 : list.findIndex(s => t < s[0])), a = i ? list[i - 1][0] : 0, [b, play, cam] = list[i];
-      w.reset(t); play(t, clamp((t - a) / (b - a))); st.draw(t, cam(clamp((t - a) / (b - a))));
-      return st.r.domElement.toDataURL('image/jpeg', q).split(',')[1];
+    const at = t => {
+      const k = list.findIndex(s => t < s[0]), i = k < 0 ? list.length - 1 : k, a = i ? list[i - 1][0] : 0, [b, play, cam] = list[i], u = clamp((t - a) / (b - a));
+      w.reset(t); play(t, u); return cam(u);
+    };
+    window.film = { size, labels: typeof labels === 'function' ? labels(w) : labels, seconds: list.at(-1)[0], shots: list.map((s, i) => [i ? list[i - 1][0] : 0, s[0]]) };
+    window.grab = (t, q) => { st.draw(t, at(t)); return st.r.domElement.toDataURL('image/jpeg', q).split(',')[1]; };
+    // 不畫圖，只回答這一刻誰在畫面上、什麼表情、頭有多大（跟畫面短邊比）、臉有沒有被畫面邊切到。render.py board 用它找出沒寫好的地方
+    window.look = t => {
+      const { pos, at: to, fov } = at(t), c = st.cam; c.position.copy(pos); c.fov = fov; c.updateProjectionMatrix(); c.lookAt(to); c.updateMatrixWorld();
+      return Object.entries(w.actors).filter(([, p]) => p.root.visible).map(([name, p]) => {
+        p.root.updateWorldMatrix(true, true); const [a, b] = [0, p.headH].map(y => p.head.localToWorld(V(0, y, 0)).project(c)), F = p.facePts.map(v => p.head.localToWorld(v.clone()).project(c));
+        return { name, face: p.now, can: p.can.length, head: Math.abs(b.y - a.y) / 2 * size[1] / Math.min(...size), at: [p.root.position.x, p.root.position.z], cut: F.some(v => Math.abs(v.x) > 1 || Math.abs(v.y) > 1), seen: Math.abs(a.x + b.x) < 2 && Math.abs(a.y + b.y) < 2 };
+      });
     };
     window.ready = true;
   };

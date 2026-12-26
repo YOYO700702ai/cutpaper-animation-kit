@@ -121,22 +121,23 @@ export class Stage {
     return G;
   }
 
-  // 放到地上，會從平躺立起來。t0＝第幾秒開始立（預設早就立好了）
-  stand(obj, x, z, { yaw = 0, t0 = -9, y = 0, lift = 0 } = {}) {
+  // 放到地上，會從平躺立起來。t0＝第幾秒開始立（預設早就立好了）；hide＝還沒立之前先藏起來，不然會看到它躺在地上
+  // t1＝第幾秒倒下去、收起來（換到別的地方時用）
+  stand(obj, x, z, { yaw = 0, t0 = -9, t1 = Infinity, y = 0, lift = 0, hide = false } = {}) {
     const o = new THREE.Group(), i = new THREE.Group(), n = this._n = (this._n || 0) + 1;
     o.position.set(x, y, z); o.rotation.y = yaw * D2R; i.add(obj); o.add(i); this.scene.add(o);
     (this.risers ??= []).push(t => {
-      const p = pop(t - t0);
+      const p = t < t1 ? pop(t - t0) : 1 - ease((t - t1) / .4);
       i.rotation.x = -(1 - p) * Math.PI / 2;
       i.position.y = .02 + (1 - clamp(p)) * (.012 * (n % 40)) + lift;          // 躺著的時候一片疊一片，才不會互相穿過去
-      o.visible = true;
+      o.visible = (!hide || t >= t0) && t < t1 + .4;
     });
     return o;
   }
 
   // 立體房子：正面用紙片，側牆、屋頂、背牆自動做，像立體書一樣整棟推起來
   // eave＝屋簷在幾成高；in_＝牆比屋頂往內縮幾成；roof、wall＝屋頂和牆的圖（用 image() 載）
-  house(name, x, z, { h = 11, d = 7, yaw = 0, t0 = -9, eave = .5, in_ = .09, roof, wall, apex = 1, chim = true } = {}) {
+  house(name, x, z, { h = 11, d = 7, yaw = 0, t0 = -9, eave = .5, in_ = .09, roof, wall, apex = 1, chim = true, hide = false, t1 = Infinity } = {}) {
     const c = this.card(name, { h, th: .24 }), W = c.userData.W, H = h, o = new THREE.Group(), g = new THREE.Group();
     const bw = W * (1 - 2 * in_), E = H * eave, A = H * apex - .15;
     c.position.z = d / 2 + .12; g.add(c);
@@ -167,7 +168,7 @@ export class Stage {
     o.position.set(x, 0, z); o.rotation.y = yaw * D2R; o.add(g); this.scene.add(o); g.matrixAutoUpdate = false;
     const n = this._n = (this._n || 0) + 1;
     (this.risers ??= []).push(t => {
-      const p = pop(t - t0, 4.6, 7.6), a = p * Math.PI / 2, q = 1 - clamp(p);
+      const p = t < t1 ? pop(t - t0, 4.6, 7.6) : 1 - ease((t - t1) / .4), a = p * Math.PI / 2, q = 1 - clamp(p); o.visible = (!hide || t >= t0) && t < t1 + .4;
       g.matrix.makeBasis(V(1, 0, 0), V(0, Math.sin(a) + .004 * q, -Math.cos(a)), V(0, .012 * q, 1)).setPosition(0, .03 + q * .012 * (n % 40) + q * d * .006, 0);
       g.matrixWorldNeedsUpdate = true;
     });

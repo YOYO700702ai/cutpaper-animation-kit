@@ -3,7 +3,7 @@
   python mix.py                       用 成品/畫面_有字.mp4（沒有就用 畫面.mp4）→ 成品/成品.mp4
 聲音/ 裡有什麼就加什麼，缺哪個都沒關係：
   旁白.wav（或 mp3）、配樂.mp3（或 wav）。旁白從第幾秒開始，照 voice.py --start 給的
-  音效.json：[[0.3, "紙"], [2.0, "腳步"]]，第幾秒放什麼。有 紙、剪刀、圖釘、快門、腳步；第三個數字可以調大小聲，例 [0.3, "紙", 1.5]"""
+  音效.json：[[0.3, "紙"], [2.0, "腳步"]]，第幾秒放什麼。有 紙、剪刀、圖釘、快門、腳步、風；第三個數字可以調大小聲，例 [0.3, "紙", 1.5]"""
 import argparse, json, re, subprocess, sys
 from pathlib import Path
 import numpy as np
@@ -18,7 +18,8 @@ def paper(s=.32): q = clock(s); return norm(band(noise(s), 900, 6500) * np.sin(n
 def snip(): q = clock(.2); a = band(noise(.2), 2500, 9000) * np.exp(-((q - .05) / .035) ** 2) * .5; k = q - .1; return norm(a + np.where(k > 0, (band(noise(.2), 1800, 8000) + .5 * np.sin(2 * np.pi * 3150 * q)) * np.exp(-np.maximum(k, 0) / .016), 0))
 def tock(f=520): q = clock(.18); return norm(np.sin(2 * np.pi * f * q) * np.exp(-q / .028) + .6 * band(noise(.18), 700, 4000) * np.exp(-q / .008))
 def shutter(): q = clock(.16); g = lambda c, w: band(noise(.16), 1200, 7000) * np.exp(-np.maximum(q - c, 0) / w) * (q >= c); return norm(g(.004, .009) + .8 * g(.07, .014))
-SOUND = {"紙": (paper, .15), "剪刀": (snip, .17), "圖釘": (tock, .22), "快門": (shutter, .2), "腳步": (lambda: tock(210), .1)}
+def wind(s=1.3): q = clock(s); return norm((band(noise(s), 160, 700) + .55 * band(noise(s), 500, 2200) * np.sin(np.pi * q / s) ** 3) * np.minimum(1, q / .18) * np.clip((s - q) / .7, 0, 1) ** 1.4)
+SOUND = {"風": (wind, .26), "紙": (paper, .15), "剪刀": (snip, .17), "圖釘": (tock, .22), "快門": (shutter, .2), "腳步": (lambda: tock(210), .1)}
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("video", nargs="?"); p.add_argument("--out", default="成品/成品.mp4"); p.add_argument("--project", default="."); a = p.parse_args(); root = Path(a.project).resolve(); S = root / "聲音"
@@ -56,7 +57,8 @@ mix = m + (v + s)[:, None]; wav = S / "_混音.wav"
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_f32le", str(wav)], input=(mix * .7).astype(np.float32).tobytes(), check=True)
 def lufs(f, af="anull"): r = re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpeg", "-hide_banner", "-i", str(f), "-af", af + ",ebur128", "-f", "null", "-"], capture_output=True).stderr.decode("utf-8", "replace")); return float(r[-1]) if r else -70
 lim = "alimiter=limit=0.86:attack=3:release=60:level=false"; g = 0
-if voice or bgm: g = -14 - lufs(wav); g += -14 - lufs(wav, f"volume={g:.2f}dB,{lim}")           # 調到 -14 LUFS，跟網路影片一樣大聲
+goal = -14 if voice or bgm else -20                                            # -14 LUFS 跟網路影片一樣大聲；只有音效的話小一點，不然每一下都很刺耳
+for _ in range(2): g = min(g + goal - lufs(wav, f"volume={g:.2f}dB,{lim}"), 24)
 out = root / a.out; out.parent.mkdir(exist_ok=True)
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", f"volume={g:.2f}dB,{lim}", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)], check=True); wav.unlink()
 print(f"好了：{out}（{sec:.1f} 秒，有{'、'.join(used)}）")

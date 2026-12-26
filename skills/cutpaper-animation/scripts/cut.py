@@ -74,7 +74,7 @@ def cut(src, folder, cfg, key):
     rows = []                                                                    # 編號：由上往下一排一排，每排由左到右
     for i in sorted(pieces, key=lambda i: box[i, 1] + box[i, 3] / 2):
         c = box[i, 1] + box[i, 3] / 2
-        if rows and c < box[rows[-1][0], 1] + box[rows[-1][0], 3]: rows[-1].append(i)
+        if rows and c < max(box[k, 1] + box[k, 3] for k in rows[-1]): rows[-1].append(i)
         else: rows.append([i])
     pieces = [i for r in rows for i in sorted(r, key=lambda i: mid[i][0])]
     for group in cfg.get("merge", []):                                           # 合成同一片（例：兩隻閉著的眼睛）

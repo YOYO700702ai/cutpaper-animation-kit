@@ -1,4 +1,4 @@
-// 範例：糖果王國站起來 → 胡桃鉗走進來揮揮手 → 天黑了
+// 範例：糖果王國站起來 → 胡桃鉗走進來 → 近看他打招呼 → 天忽然黑了 → 抬頭看到星星。照 分鏡.md 寫的
 import { makeFilm, lerp, clamp, ease, out, span, step12 } from 'kit';
 
 export default makeFilm({
@@ -20,34 +20,56 @@ export default makeFilm({
     w.moon = w.prop('sky_4', { h: 7, th: .4, shadow: false });
   },
 
-  // ---------- 分鏡：[到第幾秒, 這一刻誰在做什麼, 鏡頭] ----------
+  // ---------- 照分鏡一鏡一鏡寫：[到第幾秒, 這一刻誰在做什麼, 鏡頭] ----------
   shots(w) {
     const wave = t => 104 + Math.sin(step12(t) * 12) * 18;                       // 舉手揮
     const talk = t => [1, 2, 1, 0][Math.floor(step12(t) * 5) % 4];               // 沒有旁白時，嘴巴隨便動。有旁白就改用 w.mouth()
+    const hop = (t, a, b) => Math.sin(Math.PI * span(step12(t), a, b));          // a～b 秒跳一下
     return [
       // 第一鏡：布景一片一片站起來
       [2, t => { w.mood('candy'); }, w.cam({ pos: [0, 5, 31], at: [0, 3.4, -6], pos2: [0, 4, 28], at2: [0, 2.8, -5], fov: 42 })],
 
-      // 第二鏡：走進來，停下來揮手
-      [5, t => {
+      // 第二鏡：全景，走進來，停下來
+      [3.8, t => {
         w.mood('candy');
-        const go = span(t, 2, 3.7), stop = clamp((t - 3.7) / .2);
-        w.act('nut', {
-          x: lerp(-7.5, 0, go), z: 1.6,
-          walk: go < 1 ? t * 2.3 : null, amp: 24,                                // 腳跟著動
-          aR: lerp(6, wave(t), stop), frontR: stop > .1,
-          talk: stop > .3 ? talk(t) : 0,
-        });
+        const go = span(t, 2, 3.6);
+        w.act('nut', { x: lerp(-7.5, 0, go), z: 1.6, walk: go < 1 ? t * 2.3 : null, amp: 24 });       // 腳跟著動
       }, w.cam({ pos: [0, 3, 25], at: [0, 1.7, 0], pos2: [0, 2.6, 22], at2: [0, 1.5, 0], fov: 40 })],
 
-      // 第三鏡：變成晚上，月亮升起來
-      [8.5, t => {
-        const n = ease(span(t, 5, 6));
+      // 第三鏡：近景。臉先變（驚喜），身體再動（跳一下），最後大笑揮手
+      [6, t => {
+        w.mood('candy');
+        const up = span(step12(t), 4.5, 4.75);
+        w.act('nut', {
+          x: 0, z: 1.6, y: hop(t, 4.1, 4.4) * .35,
+          face: t < 4.5 ? ['開心', '驚喜', span(t, 3.95, 4.15)] : ['驚喜', '大笑', span(t, 4.5, 4.75)],
+          aR: lerp(6, wave(t), up), frontR: true, head: Math.sin(step12(t) * 6) * 5 * up,
+        });
+      }, w.cam({ pos: [.3, 3.9, 10.6], at: [.3, 3.2, 0], pos2: [.3, 3.9, 9.6], at2: [.3, 3.4, 0], fov: 34 })],
+
+      // 第四鏡：全景，天忽然黑了，他往後縮、左看右看
+      [7.6, t => {
+        const n = ease(span(t, 6.15, 6.6)), s = span(step12(t), 6.4, 6.6);
         w.mood('candy', 'night', n);
-        w.act('nut', { x: 0, z: 1.6, aR: 104 + Math.sin(step12(t) * 6) * 10, frontR: true, y: n > .4 ? Math.abs(Math.sin(step12(t) * 6)) * .16 : 0, talk: 1 });
-        w.put(w.moon, { x: 9, y: lerp(10, 22, out(span(t, 5, 6.2))), z: -52, r: 8 });
-        w.twinkle({ x: 0, y: 9, z: -30, w: 26, h: 16, n: 30, s: 1.1 * n });
-      }, w.cam({ pos: [0, 2.6, 22], at: [0, 1.5, 0], pos2: [0, 3, 24], at2: [0, 1.9, 0], fov: 40 })],
+        w.act('nut', {
+          x: lerp(0, -.5, s), z: 1.6, y: hop(t, 6.4, 6.65) * .4, lean: 6 * s,
+          face: ['開心', '嚇到', span(t, 6.35, 6.55)], faceL: t > 6.95 && t < 7.3,
+          aL: lerp(-5, -112, s), aR: lerp(5, 112, s), frontL: true, frontR: true,
+        });
+      }, w.cam({ pos: [0, 2.8, 19], at: [0, 2, 0], pos2: [0, 2.7, 17.5], at2: [0, 2.1, 0], fov: 38 })],
+
+      // 第五鏡：近景，鏡頭放低往上看。月亮升起來，他從擔心變成大笑
+      [10, t => {
+        const n = ease(span(t, 8, 8.8)), ok = span(step12(t), 8.7, 8.95);
+        w.mood('night');
+        w.act('nut', {
+          x: 0, z: 1.6, y: hop(t, 8.95, 9.2) * .3, lean: lerp(4, 0, ok), head: lerp(6, 10, span(step12(t), 8.1, 8.3)) - 10 * ok,
+          face: ['擔心', '大笑', span(t, 8.7, 8.95)],
+          aL: lerp(-22, -5, ok), aR: lerp(22, wave(t), ok), frontR: true,
+        });
+        w.put(w.moon, { x: 7.6, y: lerp(6, 21, out(span(t, 7.9, 9))), z: -52, r: 8 });
+        w.twinkle({ x: 0, y: 13, z: -30, w: 26, h: 16, n: 34, s: 1.2 * n });
+      }, w.cam({ pos: [0, 2.5, 10.8], at: [0, 3.9, 0], pos2: [0, 2.5, 11.4], at2: [0, 4.1, 0], fov: 38 })],
     ];
   },
 });
